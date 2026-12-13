@@ -36,12 +36,20 @@ def test_oldest():
     assert oldest(chain(["TB3", "TB2", "TB1"])) == "TB1"
 
 
-def test_em_remove_all_lien_tiep():
-    board = chain(["TB1", "KT1", "KT1", "TB2"])
+def test_em_remove_all_lien_tiep_va_tail():
+    board = chain(["TB1", "KT1", "KT1", "TB1"])
     assert remove_all(board, "KT1") == 2
-    assert board.to_text() == "TB1 -> TB2 -> None"
-    assert board.tail.value == "TB2" and board.size == 2
+    assert board.to_text() == "TB1 -> TB1 -> None"
+    assert board.tail.value == "TB1" and board.tail.next is None
+    assert board.size == 2
 
 
-def test_em_oldest_rong():
+def test_em_remove_all_xoa_het_ve_rong():
+    board = chain(["KT1", "KT1"])
+    assert remove_all(board, "KT1") == 2
+    assert board.to_text() == "None"
+    assert board.head is None and board.tail is None and board.size == 0
+
+
+def test_em_oldest_bang_rong():
     assert oldest(chain([])) is None

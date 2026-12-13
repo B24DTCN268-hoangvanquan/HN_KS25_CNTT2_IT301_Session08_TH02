@@ -24,8 +24,6 @@ def remove_all(board, notice_id):
             prev.next = prev.next.next
             board.size -= 1
             removed += 1
-            # Lỗi nhỏ: nếu có 2 node khớp liền nhau, dời prev = prev.next sẽ nhảy qua 1 node
-            prev = prev.next
         else:
             prev = prev.next
     return removed

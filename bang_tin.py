@@ -39,6 +39,8 @@ def post(board, notice_id):
 
 def latest(board, k):
     """Trả list mã của tối đa k thông báo đầu bảng tin, theo thứ tự; không làm đổi bảng tin."""
+    if k <= 0 or board.head is None:
+        return []
     res = []
     cur = board.head
     while cur is not None and len(res) < k:
@@ -61,6 +63,8 @@ def pin(board, notice_id):
     cur = board.head.next
     while cur is not None:
         if cur.value == notice_id:
+            if cur is board.tail:
+                board.tail = prev
             prev.next = cur.next
             cur.next = board.head
             board.head = cur
@@ -75,6 +79,8 @@ def archive_old(board, keep):
 
     keep = 0 thì cắt hết; keep lớn hơn hoặc bằng số thông báo thì không cắt gì, trả list rỗng.
     """
+    if keep < 0:
+        keep = 0
     if keep >= board.size:
         return []
 
